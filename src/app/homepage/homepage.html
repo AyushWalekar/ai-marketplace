@@ -1,0 +1,206 @@
+<header class="marketplace-header">
+  <!-- Header -->
+  <div class="header-left">
+    <img src="assets/logo.svg" alt="Logo" class="logo" />
+    <button class="home-button">
+      <i class="pi pi-home"></i>
+      <span>Home</span>
+    </button>
+  </div>
+  <div class="header-center">
+    <h1 class="main-title">GEHC AI Marketplace</h1>
+  </div>
+  <div class="header-right">
+    <i class="pi pi-cog header-icon"></i>
+    <i class="pi pi-user header-icon"></i>
+  </div>
+</header>
+
+<div class="marketplace-container">
+  <!-- Subheader -->
+  <div class="subheader">
+    <h2 class="page-title">AI Marketplace</h2>
+    <p class="subtitle">
+      The AI Marketplace enables users to explore, build, and interact with
+      intelligent applications for document-based question answering and
+      insights.
+    </p>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="search-filter-section">
+    <div class="search-container">
+      <span class="p-input-icon-left">
+        <!-- <i class="pi pi-search"></i> -->
+        <input
+          pInputText
+          type="text"
+          placeholder="Search Applications"
+          [(ngModel)]="searchText"
+          class="search-input"
+        />
+      </span>
+    </div>
+    <div class="filter-container">
+      <!-- <label for="filter-dropdown" class="filter-label">Filter by Type</label> -->
+      <p-select
+        [options]="filterOptions"
+        [(ngModel)]="selectedFilter"
+        placeholder="All"
+        class="filter-dropdown"
+        optionLabel="label"
+        optionValue="value"
+        [showClear]="false"
+        inputId="filter-dropdown"
+      ></p-select>
+    </div>
+  </div>
+
+  <!-- Applications Grid -->
+  <div class="applications-grid">
+    <!-- Create Application Card -->
+    <div class="create-app-card" (click)="openCreateApplicationModal()">
+      <div class="create-app-content">
+        <i class="pi pi-plus create-icon"></i>
+        <h3>Create Application</h3>
+      </div>
+    </div>
+
+    <!-- Application Cards -->
+    <div *ngFor="let app of getFilteredApplications()" class="app-card">
+      <div class="card-header">
+        <h3 class="app-title">{{ app.name }}</h3>
+        <span
+          class="app-type"
+          [ngClass]="getApplicationTypeClass(app.applicationType)"
+        >
+          {{ app.applicationType }}
+        </span>
+      </div>
+      <div class="card-body">
+        <p class="app-description">{{ app.description }}</p>
+      </div>
+      <div class="card-footer">
+        <span class="status-badge" [ngClass]="getStatusClass(app.status)">
+          {{ app.status }}
+        </span>
+        <span class="knowledge-date">
+          Knowledge Cut-off: {{ app.knowledgeCutOffDate }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="marketplace-footer">
+    <p>&copy; 2025 GE Healthcare</p>
+  </footer>
+</div>
+
+<!-- Application Type Selection Modal -->
+<p-dialog
+  header="Select Application Type"
+  [(visible)]="showApplicationTypeModal"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  styleClass="application-type-modal"
+>
+  <div class="application-types-grid">
+    <div
+      *ngFor="let appType of applicationTypes"
+      class="app-type-card"
+      (click)="selectApplicationType(appType)"
+    >
+      <h4>{{ appType.name }}</h4>
+      <p>{{ appType.description }}</p>
+    </div>
+  </div>
+</p-dialog>
+
+<!-- App Configuration Modal -->
+<p-dialog
+  header="App Configuration"
+  [(visible)]="showAppConfigurationModal"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  styleClass="app-config-modal"
+>
+  <div class="config-form">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        pInputText
+        id="title"
+        type="text"
+        [(ngModel)]="appConfiguration.title"
+        placeholder="Enter application title"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        pInputTextarea
+        id="description"
+        [(ngModel)]="appConfiguration.description"
+        placeholder="Enter application description"
+        [rows]="3"
+        class="form-textarea"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="systemPrompt">System Prompt</label>
+      <textarea
+        pInputTextarea
+        id="systemPrompt"
+        [(ngModel)]="appConfiguration.systemPrompt"
+        placeholder="Enter system prompt"
+        [rows]="4"
+        class="form-textarea"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="distributionList">Distribution List</label>
+      <input
+        pInputText
+        id="distributionList"
+        type="email"
+        [(ngModel)]="appConfiguration.distributionList"
+        placeholder="Enter distribution list email"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="adminEmails">Admins (comma-separated)</label>
+      <input
+        pInputText
+        id="adminEmails"
+        type="text"
+        [(ngModel)]="appConfiguration.adminEmails"
+        placeholder="Enter admin emails separated by commas"
+        class="form-input"
+      />
+    </div>
+  </div>
+
+  <div class="modal-actions">
+    <p-button
+      label="SAVE"
+      (onClick)="saveAppConfiguration()"
+      styleClass="p-button-primary"
+    ></p-button>
+    <p-button
+      label="RAISE REQUEST FOR AI GOVERNANCE APPROVAL"
+      (onClick)="saveAppConfiguration()"
+      styleClass="p-button-secondary"
+    ></p-button>
+  </div>
+</p-dialog>
